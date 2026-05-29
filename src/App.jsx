@@ -27,6 +27,8 @@ import AdminAttendance from './pages/admin/AdminAttendance';
 import AdminPayroll from './pages/admin/AdminPayroll';
 import AdminLeaves from './pages/admin/AdminLeaves';
 import AdminMeetings from './pages/admin/AdminMeetings';
+import AdminApplications from './pages/admin/AdminApplications';
+import AdminTickets from './pages/admin/AdminTickets';
 
 // Employee Pages
 import EmployeeDashboard from './pages/employee/EmployeeDashboard';
@@ -76,10 +78,11 @@ function App() {
         <Route path="employees" element={<AdminEmployees />} />
         <Route path="attendance" element={<AdminAttendance />} />
         <Route path="payroll" element={<AdminPayroll />} />
-        <Route path="tickets" element={<Tickets />} />
+        <Route path="tickets" element={<AdminTickets />} />
         <Route path="meetings" element={<AdminMeetings />} />
         <Route path="inventory" element={<Inventory />} />
         <Route path="leaves" element={<AdminLeaves />} />
+        <Route path="applications" element={<AdminApplications />} />
       </Route>
     </Routes>
   );

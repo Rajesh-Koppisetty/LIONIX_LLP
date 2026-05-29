@@ -46,6 +46,7 @@ public class AuthService {
                 .lastName(savedEmployee.getLastName())
                 .email(savedEmployee.getEmail())
                 .role(savedEmployee.getRole())
+                .employeeId(savedEmployee.getEmployeeId())
                 .build();
     }
 
@@ -105,6 +106,7 @@ public class AuthService {
                     .lastName(employee.getLastName())
                     .email(employee.getEmail())
                     .role(employee.getRole())
+                    .employeeId(employee.getEmployeeId())
                     .build();
         }
 

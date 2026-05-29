@@ -11,6 +11,10 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 
 @RestController
 @RequestMapping("/api/applications")
@@ -62,5 +66,30 @@ public class JobApplicationController {
             response.put("error", e.getMessage() != null ? e.getMessage() : "An error occurred while submitting the application");
             return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
+
+    @GetMapping
+    public ResponseEntity<List<JobApplication>> getAllApplications() {
+        try {
+            List<JobApplication> applications = jobApplicationRepository.findAll(Sort.by(Sort.Direction.DESC, "appliedAt"));
+            return ResponseEntity.ok(applications);
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @GetMapping("/{id}/resume")
+    public ResponseEntity<byte[]> getResume(@PathVariable Long id) {
+        return jobApplicationRepository.findById(id)
+                .map(application -> {
+                    if (application.getResumeData() == null) {
+                        return new ResponseEntity<byte[]>(HttpStatus.NOT_FOUND);
+                    }
+                    return ResponseEntity.ok()
+                            .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"resume_" + application.getLastName() + ".pdf\"")
+                            .contentType(MediaType.APPLICATION_PDF)
+                            .body(application.getResumeData());
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 }

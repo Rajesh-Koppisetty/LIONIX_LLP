@@ -1,11 +1,9 @@
-import { useEffect, useRef, useContext } from 'react';
+import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { ThemeContext } from '../../context/ThemeContext';
 
 const ThreeBackground = () => {
   const containerRef = useRef(null);
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
-  const { theme } = useContext(ThemeContext);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -381,7 +379,7 @@ const ThreeBackground = () => {
       }
       renderer.dispose();
     };
-  }, [theme]); // Re-run effect when theme updates
+  }, []); // Run effect on mount
 
   return (
     <div 

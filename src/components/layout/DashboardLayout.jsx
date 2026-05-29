@@ -1,12 +1,10 @@
-import React, { useState, useContext } from 'react';
+import { useState } from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
-import { ThemeContext } from '../../context/ThemeContext';
 import { motion } from 'framer-motion';
 import AIChatbot from '../common/AIChatbot';
 
 const DashboardLayout = ({ role = 'employee' }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const { theme, toggleTheme } = useContext(ThemeContext);
   const navigate = useNavigate();
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
@@ -81,6 +79,11 @@ const DashboardLayout = ({ role = 'employee' }) => {
                   </Link>
                 </li>
                 <li className="nav-item">
+                  <Link to="/admin-dashboard/applications" className="nav-link text-main rounded hover-bg">
+                    <i className="bi bi-file-earmark-person me-2"></i> Job Applications
+                  </Link>
+                </li>
+                <li className="nav-item">
                   <Link to="/admin-dashboard/inventory" className="nav-link text-main rounded hover-bg">
                     <i className="bi bi-box-seam me-2"></i> Inventory
                   </Link>
@@ -112,9 +115,6 @@ const DashboardLayout = ({ role = 'employee' }) => {
             <h5 className="m-0 text-capitalize">{role} Portal</h5>
           </div>
           <div className="d-flex align-items-center gap-3">
-            <button className="btn btn-link text-decoration-none" onClick={toggleTheme}>
-              {theme === 'light' ? <i className="bi bi-moon-fill fs-5 text-dark"></i> : <i className="bi bi-sun-fill fs-5 text-warning"></i>}
-            </button>
             <div className="dropdown">
               <button className="btn btn-light rounded-circle p-0" type="button" data-bs-toggle="dropdown" style={{width: '40px', height:'40px'}}>
                 <img src="https://ui-avatars.com/api/?name=User&background=random" alt="User" className="w-100 h-100 rounded-circle" />

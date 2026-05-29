@@ -1,10 +1,7 @@
-import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import { ThemeContext } from '../../context/ThemeContext';
 import { motion } from 'framer-motion';
 
 const Navbar = () => {
-  const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
     <motion.nav 
@@ -38,11 +35,7 @@ const Navbar = () => {
             <li className="nav-item">
               <Link className="nav-link" to="/blog">Blog</Link>
             </li>
-            {/* <li className="nav-item ms-lg-3">
-              <button className="btn btn-link text-decoration-none" onClick={toggleTheme}>
-                {theme === 'light' ? <i className="bi bi-moon-fill fs-5 text-dark"></i> : <i className="bi bi-sun-fill fs-5 text-warning"></i>}
-              </button>
-            </li> */}
+
             <li className="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
               <button 
                 className="btn custom-btn dropdown-toggle d-flex align-items-center gap-2" 
